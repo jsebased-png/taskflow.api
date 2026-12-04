@@ -33,10 +33,9 @@ springdoc:
     path: /v3/api-docs
 
 jwt:
-  # Clave secreta codificada en Base64 (256 bits) para firma HMAC-SHA256
+  # Clave Base64 de TaskFlowApiSecretKey2026JwtAuth!
   secret: VGFza0Zsb3dBcGlTZWNyZXRLZXkyMDI2Snd0QXV0aCE=
-  # Tiempo de expiración en milisegundos (24 horas = 86400000 ms)
-  expiration: 86400000
+  expiration: 28800000 # 8 horas
 
 taskflow:
   environment: Desarrollo Local

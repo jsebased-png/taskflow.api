@@ -1,0 +1,44 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: TaskFlow API
+  web:
+    error:
+      include-stacktrace: never
+      include-message: always
+  datasource:
+    url: jdbc:mysql://localhost:3306/taskflowdb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: 12345678
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: always
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+jwt:
+  # Clave secreta codificada en Base64 (256 bits) para firma HMAC-SHA256
+  secret: VGFza0Zsb3dBcGlTZWNyZXRLZXkyMDI2Snd0QXV0aCE=
+  # Tiempo de expiración en milisegundos (24 horas = 86400000 ms)
+  expiration: 86400000
+
+taskflow:
+  environment: Desarrollo Local
+  max-tasks: 100
+  max-categories: 50

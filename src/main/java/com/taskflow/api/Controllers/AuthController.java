@@ -3,7 +3,11 @@ package com.taskflow.api.Controllers;
 import com.taskflow.api.dto.AuthResponseDTO;
 import com.taskflow.api.dto.ErrorResponseDTO;
 import com.taskflow.api.dto.LoginRequestDTO;
+import com.taskflow.api.dto.RegisterRequestDTO;
+import com.taskflow.api.exception.DuplicateResourceException;
+import com.taskflow.api.model.Role;
 import com.taskflow.api.model.User;
+import com.taskflow.api.repository.UserRepository;
 import com.taskflow.api.security.JwtService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -19,6 +23,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,10 +36,48 @@ public class AuthController {
 
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public AuthController(AuthenticationManager authenticationManager, JwtService jwtService) {
+    public AuthController(
+            AuthenticationManager authenticationManager,
+            JwtService jwtService,
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder
+    ) {
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @PostMapping("/register")
+    @SecurityRequirements
+    @Operation(summary = "Registrar usuario", description = "Crea una cuenta nueva con rol USER.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Usuario registrado"),
+            @ApiResponse(responseCode = "400", description = "Datos inválidos",
+                    content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
+            @ApiResponse(responseCode = "409", description = "Username o email ya registrado",
+                    content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class)))
+    })
+    public ResponseEntity<Void> register(@Valid @RequestBody RegisterRequestDTO request) {
+        if (userRepository.existsByUsername(request.username())) {
+            throw new DuplicateResourceException("El username ya está registrado.");
+        }
+        if (userRepository.existsByEmail(request.email())) {
+            throw new DuplicateResourceException("El email ya está registrado.");
+        }
+
+        User user = new User(
+                request.username(),
+                request.email(),
+                passwordEncoder.encode(request.password()),
+                Role.USER
+        );
+        userRepository.save(user);
+
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @PostMapping("/login")

@@ -10,7 +10,7 @@ public record AuthResponseDTO(
         @Schema(description = "Tipo de token para la cabecera Authorization", example = "Bearer")
         String tokenType,
 
-        @Schema(description = "Tiempo de vida del token en milisegundos", example = "86400000")
+        @Schema(description = "Tiempo de vida del token en milisegundos", example = "28800000")
         long expiresIn,
 
         @Schema(description = "Usuario autenticado", example = "admin")

@@ -13,7 +13,7 @@ import javax.crypto.SecretKey;
 import java.util.Date;
 
 /**
- * Genera y valida tokens JWT (JJWT 0.12.x) firmados con HMAC-SHA256.
+ * Genera y valida tokens JWT firmados con HMAC-SHA256.
  */
 @Service
 public class JwtService {
@@ -33,8 +33,9 @@ public class JwtService {
         Date now = new Date();
         String role = user.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
+                .map(authority -> authority.startsWith("ROLE_") ? authority.substring(5) : authority)
                 .findFirst()
-                .orElse("ROLE_USER");
+                .orElse("USER");
 
         return Jwts.builder()
                 .subject(user.getUsername())
@@ -52,8 +53,10 @@ public class JwtService {
     /** Lanza JwtException si el token está mal formado, alterado o expirado. */
     public boolean isTokenValid(String token, UserDetails user) {
         Claims claims = parseClaims(token);
-        return user.getUsername().equals(claims.getSubject())
-                && claims.getExpiration().after(new Date());
+        Date expiration = claims.getExpiration();
+        return expiration != null
+                && user.getUsername().equals(claims.getSubject())
+                && expiration.after(new Date());
     }
 
     public long getExpirationMs() {

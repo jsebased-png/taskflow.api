@@ -8,25 +8,28 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-/**
- * Crea el usuario de demostración admin / admin123 (con la contraseña cifrada en BCrypt)
- * solo si todavía no existe, para que reiniciar la aplicación no duplique datos.
- * Solo para desarrollo y talleres: no uses esta clave en producción.
- */
 @Configuration
 public class DataInitializer {
 
     @Bean
-    CommandLineRunner seedAdminUser(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    CommandLineRunner seedDemoUsers(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         return args -> {
-            if (!userRepository.existsByUsername("admin")) {
-                userRepository.save(new User(
-                        "admin",
-                        "admin@taskflow.com",
-                        passwordEncoder.encode("admin123"),
-                        Role.ADMIN
-                ));
-            }
+            createUserIfMissing(userRepository, passwordEncoder, "user", "user@taskflow.com", "user123", Role.USER);
+            createUserIfMissing(userRepository, passwordEncoder, "dev", "dev@taskflow.com", "dev123", Role.DEV);
+            createUserIfMissing(userRepository, passwordEncoder, "admin", "admin@taskflow.com", "admin123", Role.ADMIN);
         };
+    }
+
+    private void createUserIfMissing(
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder,
+            String username,
+            String email,
+            String rawPassword,
+            Role role
+    ) {
+        if (!userRepository.existsByUsername(username)) {
+            userRepository.save(new User(username, email, passwordEncoder.encode(rawPassword), role));
+        }
     }
 }

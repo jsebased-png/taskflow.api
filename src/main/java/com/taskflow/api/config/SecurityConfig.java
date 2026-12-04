@@ -4,6 +4,7 @@ import com.taskflow.api.security.JwtAuthenticationFilter;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -44,8 +45,28 @@ public class SecurityConfig {
                                 "/swagger-ui/**",
                                 "/v3/api-docs/**",
                                 "/error"
-                        ).permitAll()
-                        .anyRequest().authenticated()
+                        )
+                        .permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/stats", "/api/v1/stats/**")
+                        .hasAnyRole("DEV", "ADMIN")
+                        .requestMatchers(HttpMethod.GET,
+                                "/api/v1/categories", "/api/v1/categories/**")
+                        .hasAnyRole("USER", "DEV", "ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/tasks", "/api/v1/tasks/**")
+                        .hasAnyRole("DEV", "ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/tasks", "/api/v1/tasks/**")
+                        .hasAnyRole("DEV", "ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/tasks", "/api/v1/tasks/**")
+                        .hasAnyRole("DEV", "ADMIN")
+                        .requestMatchers(HttpMethod.PATCH, "/api/v1/tasks", "/api/v1/tasks/**")
+                        .hasAnyRole("DEV", "ADMIN")
+                        .requestMatchers(HttpMethod.DELETE,
+                                "/api/v1/tasks", "/api/v1/tasks/**",
+                                "/api/v1/categories", "/api/v1/categories/**")
+                        .hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/categories", "/api/v1/categories/**")
+                        .hasRole("ADMIN")
+                        .anyRequest().hasAnyRole("USER", "DEV", "ADMIN")
                 )
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((request, response, authException) ->

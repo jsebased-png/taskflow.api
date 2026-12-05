@@ -41,3 +41,8 @@ taskflow:
   environment: Desarrollo Local
   max-tasks: 100
   max-categories: 50
+  security:
+    cors:
+      allowed-origins:
+        - "http://localhost:3000"
+        - "http://localhost:5173"

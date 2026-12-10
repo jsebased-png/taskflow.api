@@ -3,14 +3,13 @@
 ## Probar la API
 
 [Abrir Swagger UI](https://taskflow-api-k37o.onrender.com/swagger-ui/index.html#)
-
+[Taskflow_render](https://taskflow-api-k37o.onrender.com)
 Usuarios de prueba registrados:
 
-- Carlos Dev: `carlos.dev` (`carlos@taskflow.com`)
-- Laura QA: `laura.qa` (`laura@taskflow.com`)
-- Andres Ops: `andres.ops` (`andres@taskflow.com`)
-
-Por seguridad, las contraseñas no se publican en este README; compártelas con el docente por un canal privado.
+- Admin: admin | admin@taskflow.com | admin123
+- Carlos Dev: carlos.dev | carlos@taskflow.com | TaskFlow2026!
+- Laura QA: laura.qa | laura@taskflow.com | SecurePass2026*
+- Andres Ops: andres.ops | andres@taskflow.com | CloudTest2026#
 
 ## Despliegue en Render
 

@@ -1,5 +1,5 @@
 server:
-  port: 8081
+  port: ${PORT:8080}
 
 spring:
   application:
@@ -9,22 +9,22 @@ spring:
       include-stacktrace: never
       include-message: always
   datasource:
-    url: jdbc:mysql://localhost:3306/taskflowdb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-    username: ${DB_USER:root}
-    password: ${DB_PASSWORD:12345678}
+    url: ${DB_URL:jdbc:mysql://localhost:3306/taskflowdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     database-platform: org.hibernate.dialect.MySQLDialect
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: false
     defer-datasource-initialization: true
     properties:
       hibernate:
         format_sql: true
   sql:
     init:
-      mode: always
+      mode: ${SQL_INIT_MODE:never}
 
 springdoc:
   swagger-ui:
@@ -33,16 +33,13 @@ springdoc:
     path: /v3/api-docs
 
 jwt:
-  # Clave Base64 de TaskFlowApiSecretKey2026JwtAuth!
-  secret: VGFza0Zsb3dBcGlTZWNyZXRLZXkyMDI2Snd0QXV0aCE=
+  secret: ${JWT_SECRET}
   expiration: 28800000 # 8 horas
 
 taskflow:
-  environment: Desarrollo Local
+  environment: ${APP_ENV:Desarrollo Local}
   max-tasks: 100
   max-categories: 50
   security:
     cors:
-      allowed-origins:
-        - "http://localhost:3000"
-        - "http://localhost:5173"
+      allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}

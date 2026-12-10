@@ -9,8 +9,8 @@ spring:
       include-stacktrace: never
       include-message: always
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/taskflowdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
-    username: ${DB_USER}
+    url: ${DB_URL:jdbc:mysql://cedar.cloud.layerbase.dev:31198/taskflow_db?sslMode=REQUIRED&serverTimezone=UTC}
+    username: ${DB_USER:root}
     password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:

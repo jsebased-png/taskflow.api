@@ -15,7 +15,7 @@ La aplicación usa la base de datos MySQL de Layerbase indicada en la conexión 
 | `CORS_ALLOWED_ORIGINS` | Orígenes exactos del frontend, separados por comas y sin `/` final, por ejemplo `https://app.example.com`. |
 | `PORT` | Render la proporciona automáticamente; no hace falta definirla manualmente. Localmente, la aplicación usa `8080` si no está definida. |
 
-No guardes credenciales ni secretos en el repositorio. Configura `DB_PASSWORD` y `JWT_SECRET` como secretos en Render. El password mostrado en la captura debe rotarse antes del despliegue. `DB_URL` tiene un valor local predeterminado para MySQL en `localhost`; `DB_USER`, `DB_PASSWORD` y `JWT_SECRET` deben proporcionarse al ejecutar la aplicación.
+No guardes credenciales ni secretos en el repositorio. `DB_URL` y `DB_USER` tienen los valores de conexión indicados arriba y se pueden sobrescribir con variables de entorno. Configura `DB_PASSWORD` y `JWT_SECRET` como secretos en Render. El password mostrado en la captura debe rotarse antes del despliegue.
 
 ### Comprobar antes de subir cambios
 

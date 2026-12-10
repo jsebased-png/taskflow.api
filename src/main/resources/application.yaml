@@ -11,7 +11,7 @@ spring:
   datasource:
     url: ${DB_URL:jdbc:mysql://cedar.cloud.layerbase.dev:31198/taskflow_db?sslMode=REQUIRED&serverTimezone=UTC}
     username: ${DB_USER:root}
-    password: ${DB_PASSWORD}
+    password: ${DB_PASSWORD:f8UaDz3cZ0I8bqdTWrSl6SRP}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     database-platform: org.hibernate.dialect.MySQLDialect

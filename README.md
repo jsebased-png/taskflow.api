@@ -1,5 +1,17 @@
 # taskflow.api
 
+## Probar la API
+
+[Abrir Swagger UI](https://taskflow-api-k37o.onrender.com/swagger-ui/index.html#)
+
+Usuarios de prueba registrados:
+
+- Carlos Dev: `carlos.dev` (`carlos@taskflow.com`)
+- Laura QA: `laura.qa` (`laura@taskflow.com`)
+- Andres Ops: `andres.ops` (`andres@taskflow.com`)
+
+Por seguridad, las contraseñas no se publican en este README; compártelas con el docente por un canal privado.
+
 ## Despliegue en Render
 
 Render puede construir el servicio desde el `Dockerfile` de la raíz. Usa una imagen de compilación Maven con Java 17 y una imagen de ejecución JRE 17, coherentes con `pom.xml`. Configura el health check del Web Service como `/api/v1/health`; este endpoint ya es público en `SecurityConfig`. No se usa Actuator.
